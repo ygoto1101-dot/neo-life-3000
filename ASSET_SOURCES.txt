@@ -1,0 +1,2 @@
+Kenney City Kit Commercial (CC0): https://kenney.nl/assets/city-kit-commercial
+Optional remote models via Screenrove; fallback original city. Cars and NPCs are original procedural geometry.
