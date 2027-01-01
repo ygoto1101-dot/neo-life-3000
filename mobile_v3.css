@@ -1,0 +1,140 @@
+/* Mobile-first Japanese-game UI: focus on the city, large touch targets and legible copy. */
+:root{--accent:#d1a86d;--accent2:#7bcfc4;--panel:#0a1015ef;--ink:#f4f3ee}
+body,button,input,select{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif}
+button{min-height:44px;-webkit-tap-highlight-color:transparent}
+body{letter-spacing:.01em}
+.top{z-index:7}.brand small{letter-spacing:.05em;font-size:9px}.brand strong{font-size:16px}
+.yearbrand{color:#eab57e}
+.player-card .stats{letter-spacing:0}.player-card .ptext strong{letter-spacing:.01em}
+#elapsedBadge{font-size:10px;color:#d9c39a;padding:2px 6px;border:1px solid #ae8b674f;border-radius:30px}
+.course-mini{font-size:10px;color:#9aaca4;margin-top:5px}.course-mini b{color:#e0c7a8;font-weight:650;margin-left:6px}
+.playtime-promise{display:block;font-size:12px;color:#e3b98c;margin:7px 0}
+.modal-title{line-height:1.45;font-weight:800}.modal-body{font-size:14px;line-height:1.8}.modal-note{font-size:12px;line-height:1.7;white-space:pre-line}.modal-buttons button{font-size:14px;font-weight:700;line-height:1.5;min-height:50px}
+.jobitem{padding:13px!important;min-height:74px!important}
+.jobitem strong{font-size:14px}.jobitem small{font-size:11px}
+.interior-hud{z-index:8;position:fixed;left:50%;transform:translateX(-50%);top:65px;width:max-content;max-width:96vw;display:flex;gap:8px;align-items:center;padding:6px 8px 6px 12px;border:1px solid #c6ad7c5b;border-radius:12px;color:#e6e5d9;background:#10191bef;box-shadow:0 9px 35px #000a}
+.interior-hud span{font-size:12px;font-weight:700}.interior-hud button{background:#d2a977;color:#121619;font-weight:800;border:0;padding:8px 13px;border-radius:8px;min-height:44px}
+.interior-hud.hidden,.course-overlay.hidden{display:none!important}
+.course-overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.course-dim{position:absolute;inset:0;background:#000a;backdrop-filter:blur(5px)}
+.course-sheet{position:relative;width:min(600px,100%);max-height:94dvh;background:#131b20;color:#f3f1eb;border:1px solid #7a87805c;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -20px 80px #000b;padding:14px 18px max(24px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.sheet-handle{width:40px;height:4px;background:#627379;border-radius:20px;margin:0 auto 14px}
+.sheet-top{display:flex;align-items:start;justify-content:space-between;margin-bottom:16px}
+.sheet-top small{color:#d0a774;letter-spacing:.14em;font-size:10px}
+.sheet-top h2{margin:4px 0 0;font-size:22px;line-height:1.35;font-weight:800}
+.sheet-top button{border:1px solid #657379;color:#f1efeb;background:#242d31;width:45px;height:45px;border-radius:12px;font-size:26px}
+.sheet-summary{display:flex;align-items:center;gap:12px;background:#202c2e;border:1px solid #64727755;padding:9px 12px;border-radius:12px}
+.sheet-summary img{width:45px;height:45px;object-fit:cover;border-radius:9px;background:#2a3236}
+.sheet-summary strong{display:block;font-size:14px}.sheet-summary span{display:block;color:#a9b9b8;font-size:12px;margin-top:2px}
+.sheet-summary b{margin-left:auto;font-size:22px;color:#e6b882}
+.course-rail{height:8px;border-radius:10px;background:#2b363b;margin:12px 0 20px;overflow:hidden}
+.course-rail div{height:100%;background:linear-gradient(90deg,#638d8a,#e2b27a)}
+.course-list{display:flex;flex-direction:column;padding-left:12px}
+.course-step{display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:12px;align-items:start;min-height:76px;position:relative;padding:0 4px 16px 0}
+.course-step:before{content:'';position:absolute;top:28px;left:16px;bottom:0;border-left:2px dashed #67757c70}
+.course-step:last-child:before{display:none}
+.step-index{width:34px;height:34px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#94a2a3;background:#29343a;border:1px solid #42565a;border-radius:50%;position:relative;z-index:1}
+.course-step.complete .step-index{background:#315b55;color:#bcf0db;border-color:#488a79}
+.course-step.playing .step-index{background:#a4754d;color:white;border-color:#e0ae79;box-shadow:0 0 0 4px #bb8c6130}
+.step-age{font-size:10px;color:#99a9ae;font-weight:650;margin:0 0 4px}.course-step h3{font-size:15px;line-height:1.3;margin:0;font-weight:800}.course-step p{font-size:12px;line-height:1.55;color:#a8b4b5;margin:4px 0 0}
+.playing-badge{font-size:10px;background:#b1825833;border:1px solid #c9955b60;color:#e8ba87;border-radius:5px;padding:3px 6px;white-space:nowrap}
+.course-note{font-size:11px;line-height:1.7;color:#afbab9;border-top:1px solid #53626762;padding-top:12px;margin-top:3px}
+.sheet-done{width:100%;min-height:52px;border:0;border-radius:12px;font-weight:800;font-size:15px;background:linear-gradient(100deg,#be8662,#e2b68b);color:#171b1a;margin-top:10px}
+@media(max-width:700px),(pointer:coarse){
+ html,body{font-size:13px}
+ .top{height:53px;padding:6px 10px;background:linear-gradient(#070c0de9,#070c0d91)}
+ .brand strong{font-size:14px;letter-spacing:.05em}
+ .brandmark{font-size:21px}.brand small{display:none}
+ .iconbtn{width:43px;height:43px;min-width:43px;font-size:18px}
+ .top-actions{gap:6px}.top-actions #fullscreenBtn{display:none}
+ .players{top:calc(54px + env(safe-area-inset-top));left:9px;right:9px;gap:7px}
+ .player-card{height:61px;min-height:61px;border-radius:12px;padding:6px 7px;gap:6px}
+ .portrait{width:39px;height:45px;border-radius:9px}
+ .player-card .ptext strong{font-size:12px;font-weight:850;margin:0}
+ .ptext small{font-size:9px}.ptext small b{font-size:8px}
+ .stats{font-size:10px}.stats b{font-size:11px}.substat{display:none}
+ .bottom-hud{height:188px!important;height:calc(188px + env(safe-area-inset-bottom))!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;grid-template-columns:minmax(0,1fr) 137px!important;gap:6px 10px!important;grid-template-areas:'life wheel' 'actions actions'!important;box-shadow:0 -10px 30px #0007;background:linear-gradient(0deg,#080c10fa,#0b1319ed)!important}
+ .life-panel{justify-content:flex-start;padding-top:3px}
+ .labelrow{font-size:11px;margin:0 0 9px!important;letter-spacing:.05em}
+ .progress-rail{height:8px}
+ .life-details{font-size:11px;gap:3px;margin-top:8px}
+ #routeLabel{font-weight:700;color:#e6d7bb;line-height:1.2}
+ .asset-strip{display:flex!important;gap:6px;margin-top:6px;font-size:10px}
+ .asset-strip span:nth-child(3){display:none}
+ .logline{display:none}.course-mini{margin-top:6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .wheel-hud{width:137px;margin:0;gap:2px}.wheel-label{font-size:11px;letter-spacing:.02em;font-weight:800}
+ .wheel-wrap{height:77px;width:77px;margin:0 auto 0}
+ .spin-btn{height:46px!important;width:137px!important;max-width:137px!important;font-size:12px!important;border-radius:12px!important;box-shadow:0 5px 13px #0008}
+ .activity-panel{grid-area:actions;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px;margin:4px 0 0}
+ .activity-panel button{min-height:46px!important;border-radius:11px!important;font-size:16px!important;background:#182329}
+ .activity-panel button span{display:inline!important;font-size:11px!important;font-weight:750;line-height:1.1;white-space:nowrap}
+ .mobile-controls{bottom:calc(195px + env(safe-area-inset-bottom))!important;height:119px;padding:0 13px}
+ .mobile-controls .joystick{width:112px;height:115px}
+ .joystick-ring{width:101px;height:101px;border-color:#a5c2ba92}
+ .joystick-thumb{width:49px;height:49px}
+ .mobile-controls .touch-tools{gap:8px;padding-bottom:7px}
+ .touch-tool{height:59px!important;width:59px!important;border-radius:14px!important;background:#18272ad6;border-color:#abc6bf7d}
+ .touch-tool small{font-size:11px}.touch-tool-icon{font-size:23px}
+ .scene-caption{bottom:calc(329px + env(safe-area-inset-bottom))!important;max-width:78vw;left:13px}
+ #sceneCaption{font-size:12px;line-height:1.5}
+ .scene-kicker{font-size:9px;letter-spacing:.04em}
+ .area-prompt{bottom:calc(330px + env(safe-area-inset-bottom))!important;font-size:12px;max-width:96vw;white-space:normal}
+ .area-prompt button{min-height:44px;font-size:12px}
+ .modal{padding:0!important;display:flex;align-items:flex-end;z-index:21}
+ .modal-panel{max-width:none!important;width:100vw;border-radius:20px 20px 0 0!important;max-height:87dvh!important;border-bottom:0}
+ #modalContent{padding:25px 18px calc(22px + env(safe-area-inset-bottom))!important}
+ .modal-title{font-size:21px}.modal-body{font-size:14px}.modal-kicker{font-size:11px}
+ .modal-note{font-size:12px}.modal-buttons{display:grid;grid-template-columns:1fr!important;gap:9px}
+ .modal-buttons button{min-height:52px!important;font-size:14px}
+ .job-list{max-height:42dvh}
+ .intro-inner{padding:10px 13px}.intro-body{font-size:12px;line-height:1.9}
+ .intro h1{font-size:clamp(63px,18vw,92px)}.intro-catch{font-size:17px;font-weight:800}
+ .start-btn{min-height:55px;border-radius:13px;font-size:15px}
+ .intro-foot{font-size:11px;line-height:1.7}
+ .intro-cards>div:not(.vs){height:82px;width:82px}
+ .interior-hud{top:calc(121px + env(safe-area-inset-top));font-size:11px}
+ .interior-hud span{font-size:11px}
+}
+@media(max-width:375px),(max-height:700px) and (pointer:coarse){
+ .brand strong{font-size:12px}.brandmark{font-size:19px}
+ .top-actions .iconbtn{height:39px;width:39px;min-width:39px}
+ .players{gap:5px}.player-card{gap:4px;padding:5px}.portrait{width:34px}
+ .ptext small{font-size:8px}.player-card .ptext strong{font-size:11px}
+ .bottom-hud{height:173px!important;height:calc(173px + env(safe-area-inset-bottom))!important}
+ .mobile-controls{bottom:calc(180px + env(safe-area-inset-bottom))!important;height:104px}
+ .mobile-controls .joystick{height:97px;width:96px}.joystick-ring{height:89px;width:89px}
+ .touch-tool{width:52px!important;height:54px!important}
+ .scene-caption{display:none}.area-prompt{bottom:calc(294px + env(safe-area-inset-bottom))!important}
+ .life-details{font-size:10px}.activity-panel button span{font-size:10px!important}
+}
+@media(max-height:480px) and (pointer:coarse){
+ .players{top:52px;max-width:280px}.bottom-hud{height:103px!important;height:calc(103px + env(safe-area-inset-bottom))!important;grid-template-columns:minmax(0,1fr) 110px 164px!important;grid-template-areas:'life wheel actions'!important}
+ .life-panel{justify-content:center}.wheel-hud{width:108px}.wheel-wrap{width:44px;height:44px}.spin-btn{width:109px!important;height:37px!important;font-size:10px!important}
+ .activity-panel{grid-template-columns:1fr 1fr!important;gap:3px;margin:0}.activity-panel button{min-height:38px!important}
+ .mobile-controls{bottom:calc(110px + env(safe-area-inset-bottom))!important;height:80px}
+ .mobile-controls .joystick{width:76px;height:78px}.joystick-ring{height:75px;width:75px}.joystick-thumb{width:36px;height:36px}
+ .mobile-controls .touch-tools{gap:4px}.touch-tool{width:44px!important;height:45px!important}.touch-tool small{display:none}
+ .course-mini,.asset-strip{display:none!important}.intro-body{display:none}
+}
+
+/* Fix bottom action row clipping on portrait phones: keep all 4 tap targets visible. */
+@media (max-width:700px),(pointer:coarse){
+ .wheel-wrap{width:55px!important;height:55px!important}
+ .wheel-hud{gap:0!important}
+ .wheel-label{line-height:1.05!important}
+ .spin-btn{height:40px!important;min-height:40px!important}
+ .bottom-hud{grid-template-rows:minmax(0,1fr) 46px!important}
+ .activity-panel{margin:0!important;align-self:end!important}
+}
+@media (max-width:375px),(max-height:700px) and (pointer:coarse){
+ .wheel-wrap{width:49px!important;height:49px!important}
+ .spin-btn{height:37px!important;min-height:37px!important}
+ .bottom-hud{grid-template-rows:minmax(0,1fr) 43px!important}
+ .activity-panel button{min-height:43px!important}
+}
+@media(max-height:480px) and (pointer:coarse){
+ .bottom-hud{grid-template-rows:minmax(0,1fr)!important}
+ .wheel-wrap{width:37px!important;height:37px!important}
+ .spin-btn{height:36px!important}
+ .activity-panel button{min-height:38px!important}
+}
